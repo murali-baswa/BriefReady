@@ -1,0 +1,1118 @@
+
+/* =====================================
+   BRIEFREADY - PREMIUM SAAS DESIGN
+===================================== */
+
+:root {
+  --navy: #172554;
+  --text: #263653;
+  --muted: #77839b;
+  --primary: #5865e8;
+  --primary-dark: #4652d5;
+  --purple: #8056d9;
+  --border: #e4e8f2;
+  --surface: #ffffff;
+  --background: #f5f7ff;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 10% 5%, #e9edff 0, transparent 32%),
+    radial-gradient(ellipse at 90% 30%, #f0eaff 0, transparent 30%),
+    var(--background);
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* =====================================
+   NAVIGATION
+===================================== */
+
+.topbar {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(220, 226, 242, 0.8);
+  position: relative;
+  z-index: 2;
+}
+
+.nav-content {
+  max-width: 1180px;
+  margin: auto;
+  min-height: 78px;
+  padding: 0 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--navy);
+  font-size: 25px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.brand-dot {
+  color: var(--primary);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-caption {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #8993aa;
+}
+
+.load-button,
+.secondary-button {
+  padding: 11px 18px;
+  background: white;
+  border: 1px solid #dce2f0;
+  border-radius: 10px;
+  color: #34415e;
+  font-size: 13px;
+  font-weight: 650;
+  transition: all 0.25s ease;
+}
+
+.load-button:hover,
+.secondary-button:hover {
+  background: #f1f3ff;
+  border-color: #9ba7f3;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(82, 100, 232, 0.09);
+}
+
+/* =====================================
+   MAIN CONTAINER
+===================================== */
+
+.main-container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 75px 25px 0;
+}
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.hero {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 55px;
+  position: relative;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #5360d8;
+  background: linear-gradient(135deg, #e9edff, #f2eaff);
+  border: 1px solid #e1e5ff;
+  border-radius: 30px;
+  padding: 10px 17px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  box-shadow: 0 5px 18px rgba(82, 100, 232, 0.07);
+}
+
+.eyebrow-dot {
+  height: 8px;
+  width: 8px;
+  background: #6574f0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(101, 116, 240, 0.12);
+}
+
+.hero h1 {
+  max-width: 790px;
+  margin: 26px auto 18px;
+  font-size: clamp(36px, 5vw, 53px);
+  line-height: 1.22;
+  letter-spacing: -2.3px;
+  text-align: center;
+  color: #18294d;
+  font-weight: 750;
+}
+
+.hero h1 span {
+  display: block;
+  margin-top: 9px;
+  background: linear-gradient(100deg, #5265e9, #8056d9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-description {
+  color: #77839b;
+  max-width: 690px;
+  margin: auto;
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+/* =====================================
+   WORKSPACE
+===================================== */
+
+.workspace {
+  position: relative;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #e1e6f3;
+  border-radius: 20px;
+  padding: 34px;
+  box-shadow:
+    0 18px 50px rgba(34, 51, 105, 0.075),
+    0 3px 9px rgba(34, 51, 105, 0.025);
+  overflow: hidden;
+}
+
+.workspace::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #5969ee, #9061db, #a58df1);
+}
+
+.workspace-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 27px;
+}
+
+.step-label {
+  color: #596be8;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.workspace-heading h2,
+.results-heading h2 {
+  font-size: 23px;
+  margin: 0 0 9px;
+  color: #1c2b49;
+  letter-spacing: -0.7px;
+}
+
+.workspace-heading p,
+.results-heading p {
+  margin: 0;
+  color: #8994a9;
+  font-size: 13px;
+}
+
+.input-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #edf0ff, #f4edff);
+  color: #5868e8;
+  border-radius: 15px;
+  font-size: 22px;
+}
+
+/* =====================================
+   REQUEST INPUT
+===================================== */
+
+.input-area {
+  border: 1px solid #dce2f0;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #fcfdff;
+  transition: all 0.25s ease;
+}
+
+.input-area:focus-within {
+  border-color: #7883ed;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(83, 101, 233, 0.09);
+}
+
+.input-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 20px 8px;
+}
+
+.input-top label {
+  color: #52617d;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.1px;
+}
+
+.input-top span {
+  color: #9aa3b5;
+  font-size: 11px;
+}
+
+.input-area textarea {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  resize: vertical;
+  padding: 13px 20px;
+  background: transparent;
+  color: #293750;
+  line-height: 1.8;
+  font-size: 14px;
+  min-height: 155px;
+}
+
+.input-area textarea::placeholder {
+  color: #a6afbf;
+}
+
+.input-footer {
+  border-top: 1px solid #edf0f6;
+  padding: 13px 19px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.input-footer > span {
+  color: #929caf;
+  font-size: 11px;
+}
+
+.sample-button {
+  background: #f0f2ff;
+  border: 1px solid #e1e5ff;
+  border-radius: 7px;
+  padding: 7px 11px;
+  color: #5365e9;
+  font-size: 11px;
+  font-weight: 750;
+  transition: 0.2s;
+}
+
+.sample-button:hover {
+  background: #e5e9ff;
+  transform: translateY(-1px);
+}
+
+/* =====================================
+   GENERATE BUTTON
+===================================== */
+
+.generate-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 23px;
+}
+
+.privacy-note {
+  color: #8b96a9;
+  font-size: 11px;
+}
+
+.privacy-note span {
+  margin-right: 5px;
+}
+
+.generate-button {
+  background: linear-gradient(110deg, #5365e9, #7356d9);
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 14px 23px;
+  font-size: 13px;
+  font-weight: 750;
+  transition: all 0.25s ease;
+  box-shadow: 0 7px 18px rgba(82, 100, 232, 0.23);
+}
+
+.generate-button:hover {
+  background: linear-gradient(110deg, #4354d7, #6546ca);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 23px rgba(82, 100, 232, 0.3);
+}
+
+.generate-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.generate-button span {
+  margin-left: 12px;
+  font-size: 17px;
+}
+
+/* =====================================
+   WORKFLOW SECTION
+===================================== */
+
+.workflow {
+  margin-top: 78px;
+}
+
+.workflow-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.workflow-heading h3 {
+  color: #1d2d4b;
+  font-size: 22px;
+  margin: 0 0 9px;
+  letter-spacing: -0.5px;
+}
+
+.workflow-heading p {
+  color: #8a95a8;
+  font-size: 13px;
+  margin: 0;
+}
+
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.workflow-card {
+  position: relative;
+  background: white;
+  border: 1px solid #e7eaf4;
+  border-radius: 15px;
+  padding: 25px 21px;
+  transition: all 0.25s ease;
+  overflow: hidden;
+}
+
+.workflow-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, #5869eb, #9160dc);
+  transition: width 0.3s ease;
+}
+
+.workflow-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 13px 30px rgba(32, 48, 89, 0.09);
+  border-color: #dce1ff;
+}
+
+.workflow-card:hover::after {
+  width: 100%;
+}
+
+.workflow-number {
+  display: inline-block;
+  color: #5c69e5;
+  background: #eef0ff;
+  border: 1px solid #e4e7ff;
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.workflow-card:nth-child(2) .workflow-number {
+  color: #8056d9;
+  background: #f4edff;
+  border-color: #e9ddff;
+}
+
+.workflow-card:nth-child(3) .workflow-number {
+  color: #168b78;
+  background: #e8f8f3;
+  border-color: #d6f1e8;
+}
+
+.workflow-card h4 {
+  font-size: 15px;
+  margin: 20px 0 9px;
+  color: #293750;
+}
+
+.workflow-card p {
+  color: #8b95a8;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* =====================================
+   LOADING
+===================================== */
+
+.loading-card {
+  text-align: center;
+  padding: 45px 18px;
+  background: white;
+  border: 1px solid #e5e9f2;
+  border-radius: 15px;
+  margin-top: 28px;
+  box-shadow: 0 10px 30px rgba(32, 48, 89, 0.05);
+}
+
+.loading-card h3 {
+  font-size: 17px;
+  color: #293750;
+}
+
+.loading-card p {
+  color: #8993a6;
+  font-size: 13px;
+}
+
+.spinner {
+  width: 39px;
+  height: 39px;
+  border: 3px solid #e6e9ff;
+  border-top-color: #5264e8;
+  border-right-color: #9160dc;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 17px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================
+   ERROR
+===================================== */
+
+.error-message {
+  margin-top: 16px;
+  background: #fff0f0;
+  border: 1px solid #ffdddd;
+  color: #c43d3d;
+  border-radius: 10px;
+  padding: 13px 15px;
+  font-size: 13px;
+}
+
+/* =====================================
+   RESULTS SECTION
+===================================== */
+
+.results-section {
+  margin-top: 65px;
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 5px;
+}
+
+.result-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.result-card {
+  background: white;
+  border: 1px solid #e5e9f2;
+  border-radius: 15px;
+  padding: 26px;
+  box-shadow: 0 5px 18px rgba(32, 48, 89, 0.035);
+  transition: all 0.25s ease;
+}
+
+.result-card:hover {
+  box-shadow: 0 9px 25px rgba(32, 48, 89, 0.065);
+  border-color: #dce2f5;
+}
+
+.result-card h3 {
+  font-size: 17px;
+  margin: 0 0 11px;
+  color: #1c2b49;
+  letter-spacing: -0.3px;
+}
+
+.result-card blockquote {
+  margin: 0;
+  padding: 13px 17px;
+  border-left: 4px solid #6574e9;
+  border-radius: 0 9px 9px 0;
+  background: #f6f7ff;
+  color: #65718a;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.result-card textarea {
+  width: 100%;
+  border: 1px solid #e0e5f0;
+  border-radius: 10px;
+  padding: 14px;
+  outline: none;
+  resize: vertical;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #34415e;
+  background: #fcfdff;
+  transition: all 0.2s ease;
+}
+
+.result-card textarea:focus {
+  border-color: #7783ed;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(83, 101, 233, 0.08);
+}
+
+.result-card-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.result-card-heading h3 {
+  margin-bottom: 6px;
+}
+
+.result-card-heading p {
+  margin: 0;
+  font-size: 12px;
+  color: #8b95a8;
+}
+
+/* =====================================
+   DIFFERENT RESULT CARD APPEARANCES
+===================================== */
+
+/* Confirmed requirements */
+
+.result-card:has(.status-tag.green) {
+  background: linear-gradient(120deg, #ffffff, #f8fdf9);
+  border-left: 4px solid #45b77c;
+}
+
+/* Unclear requirements */
+
+.result-card:has(.status-tag.amber) {
+  background: linear-gradient(120deg, #ffffff, #fffdf7);
+  border-left: 4px solid #e8ad43;
+}
+
+/* Missing decisions */
+
+.result-card:has(.status-tag.red) {
+  background: linear-gradient(120deg, #ffffff, #fff9f9);
+  border-left: 4px solid #e47b7b;
+}
+
+/* Deliverables */
+
+.result-card:has(.status-tag.blue) {
+  background: linear-gradient(120deg, #ffffff, #f8faff);
+  border-left: 4px solid #6683e8;
+}
+
+/* Client questions */
+
+.result-card:has(.status-tag.purple) {
+  background: linear-gradient(120deg, #ffffff, #fbf8ff);
+  border-left: 4px solid #966bdc;
+}
+
+/* =====================================
+   STATUS LABELS
+===================================== */
+
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 20px;
+  padding: 7px 11px;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.status-tag.green {
+  background: #e7f7ee;
+  color: #21864c;
+}
+
+.status-tag.amber {
+  background: #fff4dc;
+  color: #a66c13;
+}
+
+.status-tag.red {
+  background: #ffeded;
+  color: #c74a4a;
+}
+
+.status-tag.blue {
+  background: #edf2ff;
+  color: #5065ce;
+}
+
+.status-tag.purple {
+  background: #f3edff;
+  color: #7950c7;
+}
+
+/* =====================================
+   DELIVERABLE CHECKLIST
+===================================== */
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #536078;
+  font-size: 13px;
+  line-height: 1.7;
+  padding: 11px 13px;
+  background: rgba(247, 249, 255, 0.85);
+  border: 1px solid #edf0f7;
+  border-radius: 9px;
+  transition: all 0.2s ease;
+}
+
+.check-item:hover {
+  background: #f0f3ff;
+  border-color: #dfe5ff;
+}
+
+.check-item input {
+  accent-color: #5867e7;
+  margin-top: 5px;
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.check-item input:checked + span {
+  text-decoration: line-through;
+  color: #9ba4b4;
+}
+
+/* =====================================
+   REVIEW NOTE
+===================================== */
+
+.review-note {
+  background: linear-gradient(110deg, #edf1ff, #f5efff);
+  border: 1px solid #e0e5ff;
+  padding: 23px;
+  border-radius: 14px;
+  color: #4656b3;
+  box-shadow: 0 6px 18px rgba(82, 100, 232, 0.045);
+}
+
+.review-note p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #64719b;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.footer {
+  margin-top: 85px;
+  padding: 28px 0;
+  border-top: 1px solid #e3e8f2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-brand {
+  font-size: 19px;
+}
+
+.footer p,
+.footer > span {
+  color: #929caf;
+  font-size: 11px;
+}
+
+/* =====================================
+   TABLET RESPONSIVENESS
+===================================== */
+
+@media (max-width: 850px) {
+  .main-container {
+    max-width: 100%;
+  }
+
+  .workflow-grid {
+    gap: 12px;
+  }
+
+  .workflow-card {
+    padding: 20px 16px;
+  }
+}
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 650px) {
+  .main-container {
+    padding: 45px 16px 0;
+  }
+
+  .nav-content {
+    padding: 0 16px;
+    min-height: 68px;
+  }
+
+  .nav-caption {
+    display: none;
+  }
+
+  .nav-right {
+    gap: 8px;
+  }
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .hero {
+    margin-bottom: 38px;
+  }
+
+  .hero h1 {
+    font-size: 35px;
+    letter-spacing: -1.3px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .workspace {
+    padding: 23px 17px;
+    border-radius: 15px;
+  }
+
+  .workflow {
+    margin-top: 55px;
+  }
+
+  .workflow-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workflow-card {
+    padding: 23px;
+  }
+
+  .generate-row,
+  .results-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .generate-button {
+    width: 100%;
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+    margin-top: 55px;
+  }
+
+  .result-card-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .result-actions {
+    width: 100%;
+  }
+
+  .result-actions button {
+    flex: 1;
+  }
+
+  .input-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .workspace-heading h2,
+  .results-heading h2 {
+    font-size: 20px;
+  }
+
+  .result-card {
+    padding: 20px 17px;
+  }
+
+  .results-section {
+    margin-top: 45px;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE SCREENS
+===================================== */
+
+@media (max-width: 380px) {
+  .brand {
+    font-size: 17px;
+  }
+
+  .load-button {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .workspace {
+    padding: 18px 12px;
+  }
+
+  .result-card {
+    padding: 16px 13px;
+  }
+}
+
+/* =====================================
+   CONNECTED WORKFLOW DESIGN
+===================================== */
+
+.workflow {
+  margin-top: 85px;
+  position: relative;
+}
+
+.workflow-heading {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.workflow-heading h3 {
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+
+.workflow-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+/* Connecting line */
+
+.workflow-grid::before {
+  content: "";
+  position: absolute;
+  top: 38px;
+  left: 16%;
+  right: 16%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    #6575ee,
+    #9870df,
+    #39ad91
+  );
+  opacity: 0.45;
+}
+
+/* Individual cards */
+
+.workflow-card {
+  position: relative;
+  z-index: 1;
+  min-height: 205px;
+  padding: 25px 22px;
+  border-radius: 17px;
+  background: white;
+  border: 1px solid #e5e9f5;
+  box-shadow: 0 8px 25px rgba(38, 54, 100, 0.045);
+  transition: all 0.3s ease;
+}
+
+/* Icon circles */
+
+.workflow-card::before {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  font-size: 23px;
+  margin-bottom: 18px;
+  content: "✎";
+  background: #edf0ff;
+  color: #5868e8;
+}
+
+.workflow-card:nth-child(2)::before {
+  content: "✧";
+  background: #f3ecff;
+  color: #8959d8;
+}
+
+.workflow-card:nth-child(3)::before {
+  content: "✓";
+  background: #e8f8f1;
+  color: #219b77;
+}
+
+/* Step numbers */
+
+.workflow-number {
+  position: absolute;
+  top: 31px;
+  right: 20px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  font-size: 10px;
+}
+
+/* Card headings */
+
+.workflow-card h4 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 750;
+  color: #243452;
+}
+
+.workflow-card p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #7e8aa1;
+}
+
+/* Hover effect */
+
+.workflow-card:hover {
+  transform: translateY(-7px);
+  border-color: #cfd6ff;
+  box-shadow: 0 17px 35px rgba(70, 83, 180, 0.11);
+}
+
+/* Different accent colors */
+
+.workflow-card:nth-child(1) {
+  border-top: 3px solid #6575ee;
+}
+
+.workflow-card:nth-child(2) {
+  border-top: 3px solid #9870df;
+}
+
+.workflow-card:nth-child(3) {
+  border-top: 3px solid #39ad91;
+}
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+  .workflow {
+    margin-top: 60px;
+  }
+
+  .workflow-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .workflow-grid::before {
+    display: none;
+  }
+
+  .workflow-card {
+    min-height: auto;
+    padding: 23px;
+  }
+}
+
