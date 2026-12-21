@@ -42,6 +42,7 @@ function App() {
       }
 
       setResult(data)
+
     } catch (err) {
       setError(err.message || 'Unable to connect to the server.')
     } finally {
@@ -92,15 +93,20 @@ ${(result.client_questions || []).join('\n')}
   function saveBrief() {
     if (!result) return
 
-    localStorage.setItem(
-      'briefready_draft',
-      JSON.stringify({
-        ...result,
-        checklistCompleted: completed
-      })
-    )
+    try {
+      localStorage.setItem(
+        'briefready_draft',
+        JSON.stringify({
+          ...result,
+          checklistCompleted: completed
+        })
+      )
 
-    alert('Draft saved successfully!')
+      alert('Draft saved successfully!')
+
+    } catch (err) {
+      setError('Unable to save the draft.')
+    }
   }
 
   function loadBrief() {
@@ -108,7 +114,7 @@ ${(result.client_questions || []).join('\n')}
       const saved = localStorage.getItem('briefready_draft')
 
       if (!saved) {
-        setError('No saved draft found.')
+        alert('No saved draft found. Please generate and save a brief first.')
         return
       }
 
@@ -117,8 +123,20 @@ ${(result.client_questions || []).join('\n')}
       setResult(data)
       setCompleted(data.checklistCompleted || [])
       setError('')
-    } catch {
-      setError('Unable to load the saved draft.')
+
+      alert('Draft loaded successfully!')
+
+      setTimeout(() => {
+        document.getElementById('results-section')
+          ?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          })
+      }, 300)
+
+    } catch (err) {
+      console.error('Load error:', err)
+      alert('Unable to load the saved draft.')
     }
   }
 
@@ -316,7 +334,7 @@ For example: Build a modern e-commerce website for my clothing business. I want 
         )}
 
         {result && (
-          <section className="results-section">
+          <section className="results-section" id="results-section">
 
             <div className="results-heading">
 
