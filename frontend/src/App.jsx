@@ -79,7 +79,7 @@ function App() {
 
     try {
       const response = await fetch(
-        'http://127.0.0.1:5000/api/generate',
+        'https://briefready-backend-7sj0.onrender.com/api/generate',
         {
           method: 'POST',
           headers: {
