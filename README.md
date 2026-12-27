@@ -1,192 +1,279 @@
-# BriefReady – AI Project Assistant
+# BriefReady
 
-**Turn unclear client requests into clear, structured project briefs.**
+**Clarify before you build.** BriefReady is an AI-assisted project brief
+generator that turns informal, vague or incomplete client requests into
+structured, editable briefs. It separates confirmed requirements from
+unclear items and missing decisions, and helps users prepare
+clarification questions before development begins.
 
-BriefReady is an AI-powered project planning assistant that transforms vague client requests into organized project briefs. It helps developers understand what the client has confirmed, what needs clarification, and which important decisions are still missing before development begins.
+## Live links
 
-## Problem Statement
+-   **Live application:** https://brief-ready-phi-tawny.vercel.app
+-   **GitHub repository:** https://github.com/murali-baswa/BriefReady
+-   **Backend service:** https://briefready-backend-7sj0.onrender.com
 
-Clients often provide project requirements using unclear or incomplete descriptions. Developers may misunderstand expectations, make incorrect assumptions, or miss important requirements.
+## Features
 
-BriefReady addresses this problem by analyzing the original client request and organizing the information into a structured project brief.
+-   Submit a client's original project request for AI-assisted analysis.
+-   Generate a structured brief containing:
+    -   Project overview
+    -   Confirmed requirements
+    -   Unclear requirements
+    -   Missing decisions
+    -   Deliverables checklist
+    -   Client questions / next steps
+-   Edit the generated brief and track checklist completion.
+-   Copy the brief.
+-   Save and load a draft using browser Local Storage.
+-   View Requirement Traceability mappings that connect confirmed
+    requirements to phrases in the original request.
+-   Export briefs as PDF and DOCX.
+-   View Project History, reopen saved generated projects and delete
+    individual history entries.
+-   Validate request input and handle invalid requests / generation
+    failures.
 
-## Key Features
+## Technology stack
 
-- **AI-Powered Analysis:** Uses Google Gemini AI to analyze client requests.
-- **Original Request Preservation:** Retains the exact wording provided by the client.
-- **Confirmed Requirements:** Identifies requirements explicitly mentioned by the client.
-- **Unclear Requirements:** Highlights vague words and statements that need clarification.
-- **Missing Decisions:** Identifies important information that the client has not provided.
-- **Project Overview:** Generates a meaningful summary of the project.
-- **Deliverables Checklist:** Provides suggested project outputs that can be reviewed and checked off.
-- **Client Questions:** Generates useful questions to clarify project scope.
-- **Editable Brief:** Allows users to review and edit generated content.
-- **Copy Brief:** Copies the generated project brief.
-- **Save and Load Draft:** Saves drafts in browser local storage and allows users to load them later.
+  Layer                 Technology
+  --------------------- ------------------------------------
+  Frontend              React 19, Vite, custom CSS
+  Backend               Python, Flask, Flask-CORS
+  AI                    Google Gemini API (`google-genai`)
+  PDF export            jsPDF
+  DOCX export           `docx`
+  Browser persistence   Local Storage
+  Frontend hosting      Vercel
+  Backend hosting       Render
+  Version control       Git and GitHub
 
-## Technology Stack
+## Architecture
 
-| Component | Technology |
-|---|---|
-| Frontend | React.js |
-| Frontend Development | Vite |
-| Styling | CSS |
-| Backend | Python Flask |
-| AI Integration | Google Gemini API |
-| API Communication | REST API |
-| Cross-Origin Support | Flask-CORS |
-| Environment Configuration | Python dotenv |
-| Local Draft Storage | Browser Local Storage |
-| Version Control | Git and GitHub |
+``` text
+User
+  |
+  v
+React + Vite frontend
+  |
+  | POST /api/generate
+  v
+Flask backend
+  |
+  v
+Gemini API
+  |
+  v
+Structured JSON brief
+  |
+  v
+Frontend review / traceability / checklist
+  |             |              |
+  v             v              v
+Local Storage  PDF export     DOCX export
+(draft/history)
+```
 
-## System Architecture
+## Project structure
 
-1. User enters the original client request in the React frontend.
-2. The frontend sends the request to the Flask backend.
-3. The backend sends the request to Google Gemini AI.
-4. Gemini analyzes the request and returns structured JSON.
-5. The backend validates and returns the generated brief.
-6. The frontend displays the results for editing and review.
-7. Users can copy or save their project briefs.
-
-## Project Structure
-
-```text
+``` text
 BriefReady/
-│
 ├── backend/
 │   ├── app.py
 │   ├── ai_service.py
 │   ├── requirements.txt
-│   ├── .env.example
-│   └── venv/
-│
+│   └── .env.example
 ├── frontend/
-│   ├── public/
 │   ├── src/
 │   │   ├── App.jsx
 │   │   ├── App.css
-│   │   └── ...
+│   │   └── index.css
 │   ├── package.json
-│   └── index.html
-│
-├── .gitignore
+│   └── vite.config.js
 └── README.md
 ```
 
-## Installation and Setup
+The local Python virtual environment (`backend/venv/`) and secret
+environment file (`backend/.env`) are not committed to Git.
+
+## Run locally
 
 ### Prerequisites
 
-- Python 3
-- Node.js and npm
-- Google Gemini API key
+-   Node.js and npm
+-   Python 3.10 or later
+-   A Gemini API key
 
 ### 1. Clone the repository
 
-```bash
+``` bash
 git clone https://github.com/murali-baswa/BriefReady.git
 cd BriefReady
 ```
 
-### 2. Set up the backend
+### 2. Configure the backend
 
-```bash
+Open a terminal:
+
+``` bash
 cd backend
-py -m venv venv
+python -m venv venv
 ```
 
-Activate the virtual environment on Windows:
+Activate the virtual environment:
 
-```powershell
-.\venv\Scripts\Activate.ps1
+**Windows CMD**
+
+``` cmd
+venv\Scripts\activate
+```
+
+**macOS / Linux**
+
+``` bash
+source venv/bin/activate
 ```
 
 Install dependencies:
 
-```bash
+``` bash
 pip install -r requirements.txt
 ```
 
-### 3. Configure the Gemini API key
+Create a `.env` file inside `backend/` based on `.env.example` and add
+your own key:
 
-Create a `.env` file inside the backend folder:
-
-```env
-GEMINI_API_KEY=your_actual_gemini_api_key
+``` env
+GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Never upload your actual API key to GitHub.
+Never commit `.env` or expose the API key in frontend code.
 
-### 4. Start the backend
+Start the backend:
 
-```bash
+``` bash
 python app.py
 ```
 
-Backend address:
+The Flask API runs locally at `http://127.0.0.1:5000`.
 
-`http://127.0.0.1:5000`
+### 3. Configure the frontend
 
-### 5. Set up the frontend
+Open a second terminal:
 
-Open another terminal:
-
-```bash
+``` bash
 cd frontend
 npm install
-```
-
-Start the frontend:
-
-```bash
 npm run dev
 ```
 
-Frontend address:
+Open the Vite URL printed in the terminal (normally
+`http://localhost:5173`).
 
-`http://localhost:5173`
+**Local API configuration:** When running locally, the frontend API
+request should point to `http://127.0.0.1:5000/api/generate`. For
+production, it must point to the deployed Render endpoint:
+`https://briefready-backend-7sj0.onrender.com/api/generate`.
 
-## Example Input
+Do not deploy a frontend build that points to `127.0.0.1`; that address
+refers to each visitor's own computer.
 
-"Build a modern e-commerce website for my clothing business and complete it ASAP. I need customers to browse products and purchase clothes online."
+## Production build
 
-## Expected Output
+From the `frontend/` directory:
 
-BriefReady organizes the request into:
+``` bash
+npm run build
+```
 
-- Original Client Request
-- Project Overview
-- Confirmed Requirements
-- Unclear Requirements
-- Missing Decisions
-- Deliverables Checklist
-- Questions for the Client
+Vite writes the production build to `frontend/dist/`.
 
-## Security and Privacy
+## Round 3 improvements
 
-- Gemini API credentials are stored in backend environment variables.
-- API keys must never be committed to the public repository.
-- Generated drafts are stored in the user's browser local storage.
-- AI-generated suggestions should be reviewed by a human before being treated as confirmed requirements.
+### 1. Improve Accuracy
 
-## Future Enhancements
+-   Refined instructions to avoid inventing requirements.
+-   Tested normal, vague, incomplete and conflicting sample requests.
+-   Added backend checks for required response fields and data types.
+-   Added input validation for malformed JSON, missing request values,
+    non-text input and requests longer than 10,000 characters.
 
-- PDF and DOCX export.
-- User authentication and project history.
-- Team collaboration.
-- Integration with project management platforms such as Trello and Jira.
-- Multilingual project brief generation.
-- Support for additional AI providers.
+### 2. Trace Requirements
 
-## Project Information
+-   Added `requirement_traceability` to the generated brief.
+-   Each mapping connects a confirmed requirement to source wording from
+    the original client request.
+-   Backend validation checks that the source phrase is present in the
+    original request and that the mapped requirement is in the confirmed
+    list.
 
-**Project Name:** BriefReady – AI Project Assistant
+**Limitation:** Phrase-presence validation does not prove semantic
+correctness. Users must review the interpretation and confirm it with
+the client.
 
-**Purpose:** Convert unclear client requests into clear and structured project briefs.
+### 3. Export & History
 
-**Repository:** https://github.com/murali-baswa/BriefReady
+-   Added PDF export using jsPDF.
+-   Added DOCX export using the `docx` package.
+-   Added local Project History with reopen and delete actions.
+-   Drafts and history are stored in browser Local Storage.
 
----
+## Testing performed
 
-*BriefReady – Clarify before you build.*
+Manual checks reported for the Round 3 build:
+
+-   Normal clothing e-commerce request generated a structured brief.
+-   Vague request ("I need a website for my business") surfaced items
+    requiring clarification.
+-   Conflicting request involving online purchases and missing
+    payment/checkout details was checked.
+-   Empty input displayed a validation message.
+-   Invalid backend payloads were checked: malformed JSON, missing
+    request field, non-text request and request over 10,000 characters.
+-   Requirement traceability displayed source phrases and backend
+    substring validation was exercised.
+-   PDF and DOCX exports downloaded and opened.
+-   Project History displayed generated entries; reopening, deleting an
+    entry and adding another generated project were checked.
+-   Refresh and saved-draft restoration were checked.
+-   Vite production build completed successfully.
+-   Live Vercel frontend was tested against the Render backend.
+
+These are manual checks, not a claim of comprehensive automated test
+coverage or formal accuracy benchmarking.
+
+## Privacy and limitations
+
+-   The Gemini API key belongs in the backend environment and must not
+    be committed.
+-   Drafts and Project History are stored locally in the browser, on the
+    same browser profile and website origin. They do not synchronize
+    across devices and can be lost when browser storage is cleared.
+-   Local history is not a server-side account or cloud database. Avoid
+    entering sensitive client information unnecessarily, especially on
+    shared devices.
+-   AI output is a draft for human review, not a substitute for client
+    confirmation.
+-   Gemini service availability, quota and response time may affect
+    generation.
+-   The current frontend production build may show a Vite large-chunk
+    warning; the build itself completes successfully.
+
+## Roadmap
+
+1.  Add automated backend regression tests for normal, vague,
+    conflicting, incomplete and boundary-length requests.
+2.  Improve semantic evidence checks and flag weak or overly short
+    source phrases.
+3.  Consider opt-in encrypted cloud storage, authentication, retention
+    controls and cross-device history after a privacy review.
+4.  Improve bundle splitting, accessibility and responsive testing.
+5.  Explore reusable templates, team collaboration and
+    project-management integrations based on user feedback.
+
+## Team
+
+**Team TECHONE**\
+CodeUnited India 2026 --- Round 3
+
+**Core principle:** Never present an assumption as a confirmed
+requirement.
